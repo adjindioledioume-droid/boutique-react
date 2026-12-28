@@ -5,6 +5,7 @@ import { Panier } from "./components/Panier";
 import { catalogue } from "./catalogue";
 import type { LignePanier, Produit } from "./types.ts";
 import { ajouterAuPanier, retirerDuPanier, nombreArticles } from "./panier.ts";
+import { BarreFiltres } from "./components/BarreFiltres";
 
 function App() {
   
@@ -33,22 +34,14 @@ function App() {
       <Entete nombreArticles={nombreArticles(panier)} />
       <main className="page">
         <section>
-          <div className="filtres">
-            <input
-              type="search"
-              placeholder="Rechercher un produit"
-              value={recherche}
-              onChange={(e) => setRecherche(e.target.value)}
-            />
-            <select value={categorie} onChange={(e) => setCategorie(e.target.value)}>
-              <option value="toutes">Toutes les catégories</option>
-              <option value="vetements">Vêtements</option>
-              <option value="chaussures">Chaussures</option>
-              <option value="accessoires">Accessoires</option>
-              <option value="maison">Maison</option>
-            </select>
-          </div>
+          
           <Catalogue produits={produitsAffiches} onAjouter={ajouter} />
+            <BarreFiltres
+            recherche={recherche}
+            categorie={categorie}
+            onRechercheChange={setRecherche}
+            onCategorieChange={setCategorie}
+          />
         </section>
         <Panier lignes={panier} onRetirer={retirer} />
       </main>
